@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mari Ivanova</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+background-color: #ffffff;
+color: #0F1724;
+line-height: 1.6;
+}
+
+/* Navigation */
+nav {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+background-color: rgba(255, 255, 255, 0.98);
+z-index: 50;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+nav .container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 1.5rem 2rem;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+nav .logo {
+font-size: 1.25rem;
+font-weight: 600;
+color: #0F1724;
+letter-spacing: -0.5px;
+}
+
+nav ul {
+display: flex;
+list-style: none;
+gap: 2.5rem;
+}
+
+nav button {
+background: none;
+border: none;
+font-size: 1.25rem;
+cursor: pointer;
+display: none;
+}
+
+nav a {
+font-size: 0.95rem;
+font-weight: 500;
+text-decoration: none;
+color: #0F1724;
+cursor: pointer;
+transition: color 0.3s ease;
+border: none;
+background: none;
+padding: 0;
+}
+
+nav a:hover {
+color: #4A90E2;
+}
+
+/* Main Section */
+main {
+padding-top: 80px;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+}
+
+/* Decorative Flowers */
+.flowers {
+position: absolute;
+width: 100%;
+height: 100%;
+pointer-events: none;
+opacity: 0.15;
+}
+
+.flower-svg {
+position: absolute;
+}
+
+.flower-1 {
+top: 10%;
+left: 5%;
+width: 80px;
+height: 80px;
+}
+
+.flower-2 {
+top: 20%;
+right: 8%;
+width: 100px;
+height: 100px;
+transform: rotate(45deg);
+}
+
+.flower-3 {
+bottom: 15%;
+left: 10%;
+width: 90px;
+height: 90px;
+transform: rotate(-30deg);
+}
+
+.flower-4 {
+bottom: 20%;
+right: 5%;
+width: 110px;
+height: 110px;
+transform: rotate(60deg);
+}
+
+/* Content */
+.content {
+max-width: 800px;
+width: 100%;
+padding: 3rem 2rem;
+text-align: center;
+position: relative;
+z-index: 10;
+}
+
+.content h1 {
+font-size: 3rem;
+margin-bottom: 2rem;
+color: #0F1724;
+}
+
+.content p {
+font-size: 1.1rem;
+color: #666;
+margin-bottom: 1.5rem;
+line-height: 1.8;
+}
+
+/* Sections Container */
+.sections {
+max-width: 900px;
+width: 100%;
+padding: 2rem;
+}
+
+.section-content {
+display: none;
+animation: slideIn 0.3s ease;
+margin-bottom: 3rem;
+padding: 2.5rem;
+background: linear-gradient(135deg, rgba(74, 144, 226, 0.05) 0%, rgba(255, 255, 255, 0.8) 100%);
+border-radius: 1rem;
+border: 1px solid rgba(74, 144, 226, 0.1);
+}
+
+.section-content.active {
+display: block;
+}
+
+@keyframes slideIn {
+from {
+opacity: 0;
+transform: translateY(10px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+.section-content h2 {
+font-size: 2rem;
+margin-bottom: 1.5rem;
+color: #4A90E2;
+}
+
+.section-content p {
+text-align: left;
+font-size: 1rem;
+color: #555;
+line-height: 1.8;
+margin-bottom: 1.5rem;
+}
+
+/* Contact Links Grid */
+.contact-links {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1rem;
+margin-top: 1.5rem;
+}
+
+.contact-item {
+display: flex;
+align-items: center;
+gap: 1rem;
+padding: 1rem;
+background-color: rgba(74, 144, 226, 0.08);
+border-radius: 0.5rem;
+border: 1px solid rgba(74, 144, 226, 0.15);
+transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+background-color: rgba(74, 144, 226, 0.15);
+border-color: #4A90E2;
+transform: translateX(5px);
+}
+
+.contact-item a {
+text-decoration: none;
+color: #4A90E2;
+font-weight: 600;
+font-size: 0.95rem;
+transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+color: #357ABD;
+}
+
+.contact-icon {
+font-size: 1.5rem;
+}
+
+/* Social Links */
+.social-links {
+display: flex;
+flex-direction: column;
+gap: 1rem;
+margin-top: 1.5rem;
+}
+
+.social-link {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding: 1rem 1.5rem;
+background-color: rgba(74, 144, 226, 0.08);
+border-radius: 0.5rem;
+border: 1px solid rgba(74, 144, 226, 0.15);
+text-decoration: none;
+color: #0F1724;
+transition: all 0.3s ease;
+}
+
+.social-link:hover {
+background-color: rgba(74, 144, 226, 0.15);
+border-color: #4A90E2;
+transform: translateX(8px);
+}
+
+.social-link span {
+font-size: 1.25rem;
+font-weight: 600;
+}
+
+.social-link .icon {
+font-size: 1.5rem;
+}
+
+/* Email Link */
+.email-link {
+display: inline-block;
+margin-top: 1.5rem;
+padding: 0.8rem 2rem;
+background-color: #4A90E2;
+color: white;
+text-decoration: none;
+border-radius: 0.5rem;
+font-weight: 600;
+transition: all 0.3s ease;
+border: none;
+cursor: pointer;
+font-size: 1rem;
+}
+
+.email-link:hover {
+background-color: #357ABD;
+transform: translateY(-2px);
+box-shadow: 0 5px 15px rgba(74, 144, 226, 0.3);
+}
+
+/* Mobile Menu */
+@media (max-width: 768px) {
+nav button {
+display: block;
+}
+
+nav ul {
+display: none;
+flex-direction: column;
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background: white;
+border-bottom: 1px solid #eee;
+gap: 0;
+padding: 1rem 0;
+}
+
+nav ul.active {
+display: flex;
+}
+
+nav a {
+display: block;
+padding: 0.75rem 2rem;
+border: none;
+}
+
+nav .container {
+padding: 1rem 1.5rem;
+}
+
+.content h1 {
+font-size: 2rem;
+}
+
+.flower-svg {
+width: 60px !important;
+height: 60px !important;
+}
+
+.flower-1, .flower-3 {
+width: 60px !important;
+height: 60px !important;
+}
+
+.flower-2, .flower-4 {
+width: 70px !important;
+height: 70px !important;
+}
+
+.contact-links {
+grid-template-columns: 1fr;
+}
+}
+
+footer {
+text-align: center;
+padding: 2rem;
+color: #999;
+font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+<div class="container">
+<div class="logo">Mari Ivanova</div>
+<ul id="navMenu">
+<li><a onclick="showSection('about')">About</a></li>
+<li><a onclick="showSection('contacts')">Contacts</a></li>
+<li><a onclick="showSection('social')">Social Media</a></li>
+</ul>
+<button onclick="toggleMenu()" id="menuBtn">☰</button>
+</div>
+</nav>
+
+<!-- Decorative Flowers -->
+<div class="flowers">
+<svg class="flower-svg flower-1" viewBox="0 0 100 100">
+<path d="M50,10 Q60,30 50,50 Q40,30 50,10" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M90,50 Q70,60 50,50 Q70,40 90,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M50,90 Q40,70 50,50 Q60,70 50,90" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M10,50 Q30,40 50,50 Q30,60 10,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<circle cx="50" cy="50" r="4" fill="#4A90E2"/>
+</svg>
+
+<svg class="flower-svg flower-2" viewBox="0 0 100 100">
+<path d="M50,15 Q65,35 50,50 Q35,35 50,15" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M85,50 Q65,65 50,50 Q65,35 85,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M50,85 Q35,65 50,50 Q65,65 50,85" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M15,50 Q35,35 50,50 Q35,65 15,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<circle cx="50" cy="50" r="5" fill="#4A90E2"/>
+</svg>
+
+<svg class="flower-svg flower-3" viewBox="0 0 100 100">
+<path d="M50,12 Q62,32 50,50 Q38,32 50,12" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M88,50 Q68,62 50,50 Q68,38 88,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M50,88 Q38,68 50,50 Q62,68 50,88" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M12,50 Q32,38 50,50 Q32,62 12,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<circle cx="50" cy="50" r="4" fill="#4A90E2"/>
+</svg>
+
+<svg class="flower-svg flower-4" viewBox="0 0 100 100">
+<path d="M50,10 Q65,30 50,50 Q35,30 50,10" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M90,50 Q70,65 50,50 Q70,35 90,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M50,90 Q35,70 50,50 Q65,70 50,90" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<path d="M10,50 Q30,35 50,50 Q30,65 10,50" stroke="#4A90E2" stroke-width="2" fill="none"/>
+<circle cx="50" cy="50" r="5" fill="#4A90E2"/>
+</svg>
+</div>
+
+<!-- Main Content -->
+<main>
+<div class="content">
+<h1>Mari Ivanova</h1>
+<p>━━━━━━━━━━━━━━━</p>
+</div>
+
+<div class="sections">
+<!-- About Section -->
+<div id="about" class="section-content">
+<h2>About Me</h2>
+<p>Hello,my name is Mari Ivanova.I'm happy to help you.You can contact me via email,WhatsApp,or on social media.Thank you. </p>
+</div>
+
+<!-- Contacts Section -->
+<div id="contacts" class="section-content">
+<h2>Get In Touch</h2>
+<p>You can contact me by</p>
+<div class="contact-links">
+<div class="contact-item">
+<span class="contact-icon">✉</span>
+<a href="mailto:mariivanova201013@gmail.com" target="_blank">Email</a>
+</div>
+<div class="contact-item">
+<span class="contact-icon">✆</span>
+<a href="https://wa.me/37443877000" target="_blank">WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Social Media Section -->
+<div id="social" class="section-content">
+<h2>Find me</h2>
+<p>You can also find me in</p>
+<div class="social-links">
+</a>
+</a>
+<a href="https://www.instagram.com/_._mari_ivanova_._" target="_blank" class="social-link">
+<span>🅾 Instagram</span>
+<span class="icon">→</span>
+</a>
+<a href="https://t.me/ms_0o1" target="_blank" class="social-link">
+<span>➤Telegram</span>
+<span class="icon">→</span>
+</a>
+</div>
+</div>
+</div>
+</main>
+
+<footer>
+<p>&copy; 2025 Mari Ivanova. All rights reserved.</p>
+</footer>
+
+<script>
+function showSection(sectionId) {
+// Hide all sections
+const sections = document.querySelectorAll('.section-content');
+sections.forEach(section => {
+section.classList.remove('active');
+});
+
+// Show selected section
+const selectedSection = document.getElementById(sectionId);
+if (selectedSection) {
+selectedSection.classList.add('active');
+selectedSection.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Close mobile menu
+const menu = document.getElementById('navMenu');
+if (menu.classList.contains('active')) {
+menu.classList.remove('active');
+}
+}
+
+function toggleMenu() {
+const menu = document.getElementById('navMenu');
+menu.classList.toggle('active');
+}
+
+// Close menu when clicking outside
+document.addEventListener('click', (e) => {
+const nav = document.querySelector('nav');
+const menu = document.getElementById('navMenu');
+if (!nav.contains(e.target) && menu.classList.contains('active')) {
+menu.classList.remove('active');
+}
+});
+</script>
+</body>
+</html>
